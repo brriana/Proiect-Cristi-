@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Determinantul genetic în inteligență, comportament și memorie | Cristian Silion - Clasa a XII-a D</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Lora (Editorial Serif), DM Sans (Clean Modern Sans), Caveat (Handwritten Student Notes), JetBrains Mono (DNA & Data) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"DM Sans"', 'sans-serif'],
+                        serif: ['"Lora"', 'Georgia', 'serif'],
+                        hand: ['"Caveat"', 'cursive'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        paper: '#F9F8F4',
+                        paperCard: '#FFFFFF',
+                        paperTint: '#F2EFE9',
+                        botanic: '#1B4332',
+                        botanicLight: '#2D6A4F',
+                        inkBlue: '#1E3A8A',
+                        terracotta: '#B45309',
+                        slateInk: '#1F2937',
+                        mutedInk: '#4B5563',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F9F8F4;
+            color: #1F2937;
+            /* Subtilă grilă punctată de caiet de observații științifice */
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 24px 24px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Carduri curate tip fișă de laborator */
+        .lab-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E5E0D8;
+            box-shadow: 0 2px 10px rgba(31, 41, 55, 0.04);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .lab-card:hover {
+            border-color: #CBD5E1;
+            box-shadow: 0 6px 20px rgba(31, 41, 55, 0.06);
+        }
+
+        /* Notiță de elev pe margine (tip post-it / fișă de observație) */
+        .student-note {
+            background-color: #FEFCE8;
+            border-left: 3px solid #B45309;
+            box-shadow: 0 2px 6px rgba(180, 83, 9, 0.06);
+        }
+
+        /* Subliniere discretă tip marker pe hârtie */
+        .marker-highlight {
+            background: linear-gradient(120deg, rgba(45, 106, 79, 0.14) 0%, rgba(45, 106, 79, 0.14) 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 38%;
+            background-position: 0 88%;
+        }
+
+        /* Slidere personalizate curate */
+        input[type="range"].notebook-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #E5E0D8;
+            height: 6px;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"].notebook-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1B4332;
+            cursor: pointer;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].notebook-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Animație vezicule neurotransmițători în fanta sinaptică */
+        @keyframes vesicleTravel {
+            0% { transform: translate(0, 0) scale(0.9); opacity: 0; }
+            20% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translate(110px, var(--dy, 0px)) scale(0.75); opacity: 0; }
+        }
+        .vesicle-dot {
+            animation: vesicleTravel 1.3s ease-in-out forwards;
+        }
+
+        /* Tranziții nucleozomi cromatină */
+        .histone-spool {
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Stiluri pentru tipărire / salvare PDF curată */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                background-image: none !important;
+                color: #000000 !important;
+            }
+            nav, .no-print {
+                display: none !important;
+            }
+            .lab-card {
+                box-shadow: none !important;
+                border: 1px solid #9CA3AF !important;
+                break-inside: avoid;
+            }
+            main {
+                padding-top: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-slateInk selection:bg-botanic/15 selection:text-botanic">
+
+    <!-- ==================== BARA DE NAVIGARE ==================== -->
+    <nav class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-[#E5E0D8]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+            <a href="#introducere" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-lg bg-botanic text-white flex items-center justify-center shadow-sm group-hover:bg-botanicLight transition">
+                    <i class="fa-solid fa-dna text-sm"></i>
+                </div>
+                <div>
+                    <div class="font-serif font-bold text-base text-slateInk leading-tight">Proiect Biologie</div>
+                    <div class="font-mono text-[11px] text-mutedInk">Cristian Silion • Clasa a XII-a D</div>
+                </div>
+            </a>
+
+            <!-- Cuprins Rapid -->
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-mutedInk">
+                <a href="#capitol-1" class="px-3 py-1.5 rounded-lg hover:bg-paperTint hover:text-botanic transition">1. Inteligența</a>
+                <a href="#capitol-2" class="px-3 py-1.5 rounded-lg hover:bg-paperTint hover:text-botanic transition">2. Comportament</a>
+                <a href="#capitol-3" class="px-3 py-1.5 rounded-lg hover:bg-paperTint hover:text-botanic transition">3. Memoria</a>
+                <a href="#capitol-4" class="px-3 py-1.5 rounded-lg hover:bg-paperTint hover:text-botanic transition">4. Epigenetica</a>
+                <a href="#laborator-adn" class="px-3 py-1.5 rounded-lg hover:bg-paperTint hover:text-inkBlue transition">Lab ADN</a>
+            </div>
+
+            <a href="#evaluare" class="px-3.5 py-1.5 rounded-lg bg-botanic text-white text-xs font-semibold hover:bg-botanicLight transition flex items-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Test & Fișă</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ==================== CONȚINUT PRINCIPAL ==================== -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 space-y-20">
+
+        <!-- ==================== HERO / PAGINA DE TITLU ==================== -->
+        <section id="introducere" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
+            
+            <!-- Coloana Stângă: Titlu, Autor, Introducere Umană -->
+            <div class="lg:col-span-7 space-y-5">
+                <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-md bg-paperTint border border-[#E5E0D8] text-xs font-medium text-mutedInk">
+                    <span class="text-botanic font-semibold"><i class="fa-solid fa-book-open mr-1.5"></i>Referat & Aplicație Interactivă</span>
+                    <span>•</span>
+                    <span>Genetică Umană (Clasa a XII-a)</span>
+                </div>
+
+                <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-slateInk leading-[1.18]">
+                    Determinantul genetic în 
+                    <span class="text-botanic italic">inteligență, comportament și memorie</span>
+                </h1>
+
+                <p class="text-base text-mutedInk leading-relaxed">
+                    De multe ori ne întrebăm cât din ceea ce suntem — cât de repede înțelegem o problemă la matematică, cum reacționăm la stres sau cât de ușor reținem o lecție — este scris deja în ADN-ul moștenit de la părinți și cât depinde de mediul în care creștem. În acest proiect am sintetizat cele mai importante descoperiri din genetica comportamentală și neurobiologie, completate cu mici simulatoare interactive.
+                </p>
+
+                <!-- Cartuș Autor & Cuprins Rapid -->
+                <div class="lab-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-paperTint/50">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-inkBlue/10 text-inkBlue font-serif font-bold flex items-center justify-center text-sm border border-inkBlue/20">
+                            CS
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-slateInk">Realizat de: Cristian Silion</div>
+                            <div class="text-xs text-mutedInk">Elev, Clasa a XII-a D • Disciplina: Biologie</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="#capitol-1" class="px-4 py-2 rounded-lg bg-botanic text-white text-xs font-semibold hover:bg-botanicLight transition">
+                            Începe prezentarea <i class="fa-solid fa-arrow-down ml-1"></i>
+                        </a>
+                        <button onclick="window.print()" class="no-print px-3.5 py-2 rounded-lg bg-white border border-[#D6D3CD] text-slateInk text-xs font-semibold hover:bg-paperTint transition">
+                            <i class="fa-solid fa-print mr-1 text-mutedInk"></i> Tipărește
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Notiță de elev pe margine -->
+                <div class="student-note rounded-r-xl p-3.5 flex items-start gap-3">
+                    <i class="fa-solid fa-pen-nib text-terracotta mt-1 text-sm"></i>
+                    <div>
+                        <p class="font-hand text-xl text-slateInk leading-snug">
+                            „Ideea de bază a proiectului: ADN-ul nu este un destin bătut în cuie, ci mai degrabă un set de instrucțiuni pe care experiențele noastre zilnice le pot activa sau tempera.”
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coloana Dreaptă: Diagramă Interactivă Dubla Elice ADN (Stil Manual Modern) -->
+            <div class="lg:col-span-5">
+                <div class="lab-card rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-[#E5E0D8] pb-3">
+                        <div>
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-botanic font-semibold">Fig. 1 • Structura Acizilor Nucleici</span>
+                            <h2 class="font-serif text-base font-bold text-slateInk">Dubla Elice ADN (Interactiv)</h2>
+                        </div>
+                        <button id="dna-pause-btn" onclick="toggleDnaRotation()" class="px-2.5 py-1 rounded-md bg-paperTint hover:bg-[#E5E0D8] text-xs font-mono text-slateInk transition" title="Pornește/Oprește rotația">
+                            <i class="fa-solid fa-pause mr-1"></i>Pauză
+                        </button>
+                    </div>
+
+                    <!-- Canvas ADN curat pe fundal alb-ivory -->
+                    <div class="relative h-64 w-full rounded-xl bg-paper border border-[#E5E0D8] overflow-hidden cursor-pointer" id="dna-canvas-wrapper">
+                        <canvas id="dna-helix-canvas" class="w-full h-full"></canvas>
+                        <div class="absolute bottom-2 left-2 right-2 text-center pointer-events-none">
+                            <span class="inline-block bg-white/90 backdrop-blur-xs border border-[#E5E0D8] px-2.5 py-0.5 rounded-full text-[11px] text-mutedInk">
+                                <i class="fa-solid fa-hand-pointer text-terracotta mr-1"></i> Dă click pe o pereche de baze din diagramă
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Panou informații la click pe bazele azotate -->
+                    <div id="base-pair-info" class="p-3.5 rounded-xl bg-paperTint border border-[#E5E0D8] text-xs space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono font-bold text-inkBlue" id="bp-title">Perechea Adenină (A) — Timină (T)</span>
+                            <span class="px-2 py-0.5 rounded bg-white border border-[#E5E0D8] font-mono text-[11px] text-botanic font-semibold" id="bp-bonds">2 legături de hidrogen</span>
+                        </div>
+                        <p class="text-mutedInk leading-relaxed" id="bp-desc">
+                            Conform regulii complementarității bazelor (Chargaff), o bază purinică (Adenina) se leagă întotdeauna de o bază pirimidinică (Timina) prin două punți de hidrogen.
+                        </p>
+                    </div>
+
+                    <!-- Butoane rapide pentru baze azotate -->
+                    <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+                        <button onclick="selectBasePair('AT')" class="py-2 px-3 rounded-lg bg-inkBlue/10 hover:bg-inkBlue/15 text-inkBlue font-semibold border border-inkBlue/20 transition">
+                            A = T (Purină - Pirimidină)
+                        </button>
+                        <button onclick="selectBasePair('CG')" class="py-2 px-3 rounded-lg bg-botanic/10 hover:bg-botanic/15 text-botanic font-semibold border border-botanic/20 transition">
+                            C ≡ G (3 legături H)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CAPITOLUL 1: INTELIGENȚA ȘI EREDITATEA ==================== -->
+        <section id="capitol-1" class="scroll-mt-20 space-y-6">
+            <div class="border-b-2 border-botanic/20 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="font-mono text-xs font-semibold text-botanic uppercase tracking-wider">Capitolul I • Genetică Cantitativă</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slateInk mt-1">Inteligența și ereditatea poligenică</h2>
+                </div>
+                <span class="font-mono text-xs text-mutedInk bg-paperTint px-3 py-1 rounded-md border border-[#E5E0D8]">
+                    Factorul g • Heritabilitatea (h²)
+                </span>
+            </div>
+
+            <!-- Explicații clare pe 3 coloane -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="lab-card rounded-xl p-5 space-y-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-botanic/10 text-botanic flex items-center justify-center text-sm font-bold">1</div>
+                    <h3 class="font-serif text-lg font-bold text-slateInk">Nu există o singură „genă a inteligenței”</h3>
+                    <p class="text-sm text-mutedInk leading-relaxed">
+                        În manualul de biologie studiem caractere monogenice (cum ar fi grupele de sânge ABO). Inteligența, însă, este un <span class="marker-highlight font-medium text-slateInk">caracter poligenic</span>: mii de gene diferite contribuie fiecare cu un efect mic la capacitatea de raționament abstract și viteza de procesare (numită în psihologie <em>factorul g</em>).
+                    </p>
+                </div>
+
+                <div class="lab-card rounded-xl p-5 space-y-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-inkBlue/10 text-inkBlue flex items-center justify-center text-sm font-bold">2</div>
+                    <h3 class="font-serif text-lg font-bold text-slateInk">Paradoxul „Efectului Wilson”</h3>
+                    <p class="text-sm text-mutedInk leading-relaxed">
+                        Ai crede că pe măsură ce creștem și acumulăm experiență, genele contează mai puțin. Studiile arată exact invers: <strong class="text-slateInk">heritabilitatea (h²) crește de la ~40% în copilărie la 70–80% la adulți</strong>. Pe măsură ce devenim independenți, ne alegem singuri hobby-urile, cărțile și anturajul care se potrivesc predispozițiilor noastre genetice.
+                    </p>
+                </div>
+
+                <div class="lab-card rounded-xl p-5 space-y-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-terracotta/10 text-terracotta flex items-center justify-center text-sm font-bold">3</div>
+                    <h3 class="font-serif text-lg font-bold text-slateInk">Ce fac concret aceste gene?</h3>
+                    <ul class="text-sm text-mutedInk space-y-2 leading-relaxed">
+                        <li><strong class="font-mono text-xs text-inkBlue">CHRM2</strong> – controlează receptorii de acetilcolină implicați în atenție și logică.</li>
+                        <li><strong class="font-mono text-xs text-botanic">COMT</strong> – reglează nivelul dopaminei în cortexul prefrontal (memoria de lucru).</li>
+                        <li><strong class="font-mono text-xs text-terracotta">IGF2R</strong> – susține dezvoltarea și mielinizarea axonilor (viteza impulsului nervos).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Simulator Interactiv: Efectul Wilson & Distribuția Gaussiană -->
+            <div class="lab-card rounded-2xl p-6 sm:p-7 space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E5E0D8] pb-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-botanic/10 text-botanic font-mono text-xs font-semibold">Diagramă Interactivă 1.1</span>
+                        <h3 class="font-serif text-xl font-bold text-slateInk mt-1">Simularea Efectului Wilson și distribuția Gaussiană a IQ-ului</h3>
+                        <p class="text-sm text-mutedInk mt-0.5">Mișcă glisoarele de mai jos pentru a observa cum se modifică ponderea genelor (h²) față de mediul familial (c²) de la copilărie la maturitate.</p>
+                    </div>
+
+                    <!-- Indicatori Numerici -->
+                    <div class="flex flex-wrap gap-3 shrink-0">
+                        <div class="px-3.5 py-2 rounded-xl bg-paperTint border border-[#E5E0D8] text-center min-w-[105px]">
+                            <div class="font-mono text-[10px] text-mutedInk uppercase">Influență Gene (h²)</div>
+                            <div id="wilson-h2" class="font-serif text-2xl font-bold text-botanic">45%</div>
+                        </div>
+                        <div class="px-3.5 py-2 rounded-xl bg-paperTint border border-[#E5E0D8] text-center min-w-[105px]">
+                            <div class="font-mono text-[10px] text-mutedInk uppercase">Mediu Comun (c²)</div>
+                            <div id="wilson-c2" class="font-serif text-2xl font-bold text-terracotta">38%</div>
+                        </div>
+                        <div class="px-3.5 py-2 rounded-xl bg-paperTint border border-[#E5E0D8] text-center min-w-[105px]">
+                            <div class="font-mono text-[10px] text-mutedInk uppercase">Scor Mediu Estimat</div>
+                            <div id="wilson-iq" class="font-serif text-2xl font-bold text-inkBlue">105</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+                    <!-- Controale -->
+                    <div class="lg:col-span-5 space-y-5 bg-paperTint/60 p-5 rounded-xl border border-[#E5E0D8]">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <label for="slider-age" class="font-semibold text-slateInk">Vârsta persoanei:</label>
+                                <span id="label-age" class="font-mono font-bold text-botanic">8 ani</span>
+                            </div>
+                            <input type="range" id="slider-age" min="5" max="65" value="8" class="w-full notebook-slider">
+                            <div class="flex justify-between text-[11px] font-mono text-mutedInk mt-1">
+                                <span>5 ani (Școlar mic)</span>
+                                <span>25 ani (Adult)</span>
+                                <span>65 ani</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <label for="slider-env" class="font-semibold text-slateInk">Calitatea mediului educațional:</label>
+                                <span id="label-env" class="font-mono font-bold text-inkBlue">Stimulant (+1 SD)</span>
+                            </div>
+                            <input type="range" id="slider-env" min="-20" max="25" value="8" class="w-full notebook-slider">
+                            <div class="flex justify-between text-[11px] font-mono text-mutedInk mt-1">
+                                <span>Mediu defavorizat</span>
+                                <span>Mediu obișnuit</span>
+                                <span>Educație intensivă</span>
+                            </div>
+                        </div>
+
+                        <div id="wilson-note" class="p-3.5 rounded-lg bg-white border border-[#E5E0D8] text-xs text-slateInk leading-relaxed">
+                            <strong>Observație la 8 ani:</strong> În copilărie, familia și școala (c² = 38%) au un impact major asupra rezultatelor cognitive, aproape egal cu cel al genelor.
+                        </div>
+                    </div>
+
+                    <!-- Grafic SVG Curba lui Gauss -->
+                    <div class="lg:col-span-7 bg-paper rounded-xl p-4 border border-[#E5E0D8]">
+                        <div class="flex flex-wrap items-center justify-between text-xs text-mutedInk mb-2 px-1">
+                            <span class="font-semibold text-slateInk">Curba lui Gauss (Distribuția în populație)</span>
+                            <div class="flex items-center gap-4 font-mono text-[11px]">
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-botanic inline-block"></span> Gene (h²)</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-terracotta inline-block"></span> Mediu (c²)</span>
+                            </div>
+                        </div>
+                        <svg id="gauss-svg" viewBox="0 0 600 235" class="w-full h-56 overflow-visible">
+                            <!-- Axe -->
+                            <line x1="45" y1="195" x2="575" y2="195" stroke="#9CA3AF" stroke-width="1.5"/>
+                            <line x1="45" y1="20" x2="45" y2="195" stroke="#9CA3AF" stroke-width="1.5"/>
+                            
+                            <!-- Curba de referință (Media populației = 100) -->
+                            <path id="gauss-ref" d="" fill="rgba(156, 163, 175, 0.08)" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="4 4"/>
+                            
+                            <!-- Curba dinamică -->
+                            <path id="gauss-dyn" d="" fill="rgba(27, 67, 50, 0.14)" stroke="#1B4332" stroke-width="2.5"/>
+                            
+                            <!-- Linie medie curentă -->
+                            <line id="gauss-mean-line" x1="315" y1="28" x2="315" y2="195" stroke="#1E3A8A" stroke-width="2" stroke-dasharray="3 3"/>
+                            <text id="gauss-mean-text" x="315" y="20" fill="#1E3A8A" font-family="JetBrains Mono" font-size="11" text-anchor="middle" font-weight="bold">IQ Mediu: 105</text>
+
+                            <!-- Bare comparative h2 vs c2 în stânga -->
+                            <rect x="65" y="120" width="22" height="75" rx="3" fill="#1B4332" id="rect-h2"/>
+                            <text x="76" y="212" fill="#1B4332" font-family="JetBrains Mono" font-size="10" text-anchor="middle" font-weight="bold">h²</text>
+
+                            <rect x="96" y="132" width="22" height="63" rx="3" fill="#B45309" id="rect-c2"/>
+                            <text x="107" y="212" fill="#B45309" font-family="JetBrains Mono" font-size="10" text-anchor="middle" font-weight="bold">c²</text>
+
+                            <!-- Etichete axa X -->
+                            <text x="210" y="214" fill="#6B7280" font-family="JetBrains Mono" font-size="10" text-anchor="middle">70</text>
+                            <text x="315" y="214" fill="#1F2937" font-family="JetBrains Mono" font-size="10" text-anchor="middle" font-weight="bold">100 (Media)</text>
+                            <text x="420" y="214" fill="#6B7280" font-family="JetBrains Mono" font-size="10" text-anchor="middle">130</text>
+                            <text x="525" y="214" fill="#6B7280" font-family="JetBrains Mono" font-size="10" text-anchor="middle">145</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CAPITOLUL 2: COMPORTAMENTUL ==================== -->
+        <section id="capitol-2" class="scroll-mt-20 space-y-6">
+            <div class="border-b-2 border-inkBlue/20 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="font-mono text-xs font-semibold text-inkBlue uppercase tracking-wider">Capitolul II • Neurotransmițători & Mediu</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slateInk mt-1">Comportamentul – între gene și mediul în care creștem</h2>
+                </div>
+                <span class="font-mono text-xs text-mutedInk bg-paperTint px-3 py-1 rounded-md border border-[#E5E0D8]">
+                    Interacțiunea Genotip × Mediu (G×E)
+                </span>
+            </div>
+
+            <!-- Explicație despre Studii pe Gemeni -->
+            <div class="lab-card rounded-xl p-5 bg-paperTint/50 flex flex-col md:flex-row items-center justify-between gap-5">
+                <div class="space-y-1.5">
+                    <h3 class="font-serif text-lg font-bold text-slateInk flex items-center gap-2">
+                        <i class="fa-solid fa-user-group text-inkBlue"></i> Cum știm cât din personalitate este moștenit? (Metoda Gemenilor)
+                    </h3>
+                    <p class="text-sm text-mutedInk leading-relaxed">
+                        Cercetătorii compară <strong class="text-slateInk">gemenii monozigoți</strong> (proveniți dintr-un singur ovul fecundat — au 100% același ADN) cu <strong class="text-slateInk">gemenii dizigoți</strong> (care împart în medie 50% din gene, ca oricare alți frați). Rezultatele arată că trăsăturile de temperament (extraversia, empatia, reactivitatea la stres) sunt determinate în proporție de <strong>40–50% genetic</strong>, iar restul depinde de educație și experiențele de viață.
+                    </p>
+                </div>
+                <div class="flex gap-3 shrink-0 font-mono text-xs">
+                    <div class="px-4 py-2.5 rounded-lg bg-white border border-[#E5E0D8] text-center">
+                        <div class="font-bold text-lg text-inkBlue">100%</div>
+                        <div class="text-mutedInk">Gemeni MZ</div>
+                    </div>
+                    <div class="px-4 py-2.5 rounded-lg bg-white border border-[#E5E0D8] text-center">
+                        <div class="font-bold text-lg text-botanic">~50%</div>
+                        <div class="text-mutedInk">Gemeni DZ</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulator Interactiv Genotip x Mediu -->
+            <div class="lab-card rounded-2xl p-6 sm:p-7 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5E0D8] pb-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-inkBlue/10 text-inkBlue font-mono text-xs font-semibold">Simulator Interactiv 2.1</span>
+                        <h3 class="font-serif text-xl font-bold text-slateInk mt-1">Ecuația Comportamentului: Alege o genă și contextul de viață</h3>
+                        <p class="text-sm text-mutedInk mt-0.5">Selectează una dintre cele 4 gene celebre studiate în neurogenetică și comută între un mediu suportiv și unul stresant.</p>
+                    </div>
+
+                    <!-- Comutator Mediu -->
+                    <div class="inline-flex rounded-xl bg-paperTint p-1 border border-[#E5E0D8] self-start shrink-0">
+                        <button id="env-btn-calm" onclick="setGxEEnv('calm')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-botanic text-white shadow-xs transition">
+                            <i class="fa-solid fa-sun mr-1"></i> Mediu Echilibrat
+                        </button>
+                        <button id="env-btn-stress" onclick="setGxEEnv('stress')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-mutedInk hover:text-slateInk transition">
+                            <i class="fa-solid fa-cloud-bolt mr-1"></i> Stres / Traumă
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cele 4 carduri de gene -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="gxe-gene-grid">
+                    <!-- Populat din JS -->
+                </div>
+
+                <!-- Panoul de rezultat pentru gena + mediul selectat -->
+                <div id="gxe-result-panel" class="p-5 rounded-xl bg-paper border border-[#E5E0D8]">
+                    <!-- Populat din JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CAPITOLUL 3: MEMORIA ȘI PLASTICITATEA CREIERULUI ==================== -->
+        <section id="capitol-3" class="scroll-mt-20 space-y-6">
+            <div class="border-b-2 border-terracotta/25 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="font-mono text-xs font-semibold text-terracotta uppercase tracking-wider">Capitolul III • Neurobiologie Moleculară</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slateInk mt-1">Memoria și plasticitatea sinaptică</h2>
+                </div>
+                <span class="font-mono text-xs text-mutedInk bg-paperTint px-3 py-1 rounded-md border border-[#E5E0D8]">
+                    Receptori NMDA • Factorul CREB • Proteina BDNF
+                </span>
+            </div>
+
+            <!-- Cele 4 gene esențiale ale memoriei -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="lab-card rounded-xl p-4 space-y-1.5">
+                    <span class="font-mono text-[11px] text-botanic font-semibold">Cromozomul 2 (2q33)</span>
+                    <h3 class="font-serif text-lg font-bold text-slateInk">Gena <em>CREB1</em></h3>
+                    <p class="text-xs text-mutedInk leading-relaxed">
+                        Codifică o proteină care acționează ca un „întrerupător” în nucleul neuronului: pornește sinteza de proteine noi pentru a transforma memoria de scurtă durată în <strong class="text-slateInk">memorie de lungă durată</strong>.
+                    </p>
+                </div>
+
+                <div class="lab-card rounded-xl p-4 space-y-1.5">
+                    <span class="font-mono text-[11px] text-inkBlue font-semibold">Cromozomul 11 (11p14)</span>
+                    <h3 class="font-serif text-lg font-bold text-slateInk">Gena <em>BDNF</em></h3>
+                    <p class="text-xs text-mutedInk leading-relaxed">
+                        Produce factorul neurotrofic derivat din creier — un fel de „îngrășământ natural” pentru neuroni, care ajută la formarea de noi conexiuni (spini dendritici) în hipocamp.
+                    </p>
+                </div>
+
+                <div class="lab-card rounded-xl p-4 space-y-1.5">
+                    <span class="font-mono text-[11px] text-terracotta font-semibold">Cromozomul 5 (5q34)</span>
+                    <h3 class="font-serif text-lg font-bold text-slateInk">Gena <em>KIBRA</em></h3>
+                    <p class="text-xs text-mutedInk leading-relaxed">
+                        Influențează memoria episodică (capacitatea de a ne aminti evenimente din viața noastră) prin stabilizarea receptorilor de glutamat la nivelul sinapselor.
+                    </p>
+                </div>
+
+                <div class="lab-card rounded-xl p-4 space-y-1.5">
+                    <span class="font-mono text-[11px] text-slateInk font-semibold">Cromozomul 19 (19q13)</span>
+                    <h3 class="font-serif text-lg font-bold text-slateInk">Gena <em>APOE</em></h3>
+                    <p class="text-xs text-mutedInk leading-relaxed">
+                        Asigură transportul lipidelor și repararea membranelor neuronale. Varianta <strong>APOE ε4</strong> este cel mai cunoscut factor de risc genetic pentru boala Alzheimer.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Simulator Interactiv Sinapsă: Stimulare Slabă vs. Învățare Activă -->
+            <div class="lab-card rounded-2xl p-6 sm:p-7 space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E5E0D8] pb-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-terracotta/10 text-terracotta font-mono text-xs font-semibold">Diagramă Interactivă 3.1</span>
+                        <h3 class="font-serif text-xl font-bold text-slateInk mt-1">Cum se fixează o lecție în creier? (Potențarea pe Termen Lung)</h3>
+                        <p class="text-sm text-mutedInk mt-0.5">Compară ce se întâmplă într-o sinapsă din hipocamp când citești ceva o singură dată în grabă vs. când repeți activ.</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2.5 shrink-0">
+                        <button onclick="runSynapseDemo('weak')" class="px-4 py-2 rounded-lg bg-paperTint hover:bg-[#E5E0D8] border border-[#D6D3CD] text-slateInk text-xs font-semibold transition">
+                            <i class="fa-solid fa-eye mr-1.5 text-mutedInk"></i> Citire superficială (1 dată)
+                        </button>
+                        <button onclick="runSynapseDemo('strong')" class="px-4 py-2 rounded-lg bg-botanic hover:bg-botanicLight text-white text-xs font-semibold shadow-xs transition">
+                            <i class="fa-solid fa-repeat mr-1.5"></i> Repetiție activă (Activare CREB)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Schema vizuală a sinapsei -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-8 bg-paper rounded-xl border border-[#E5E0D8] p-4 sm:p-5 h-64 flex items-center justify-between relative overflow-hidden">
+                        
+                        <!-- Butonul Presinaptic -->
+                        <div class="w-1/3 h-full rounded-xl bg-inkBlue/5 border border-inkBlue/25 p-3.5 flex flex-col justify-between z-10">
+                            <div class="font-mono text-[11px] font-bold text-inkBlue">NEURON PRESINAPTIC</div>
+                            <div class="space-y-1.5 my-auto">
+                                <div class="flex items-center gap-2 text-xs text-slateInk">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-inkBlue inline-block"></span> Vezicule Glutamat
+                                </div>
+                                <div id="syn-pre-status" class="font-mono text-[11px] text-mutedInk">Stare: Repaus</div>
+                            </div>
+                            <div class="text-[11px] text-mutedInk">Eliberează neurotransmițător</div>
+                        </div>
+
+                        <!-- Fanta Sinaptică -->
+                        <div class="w-1/3 h-full flex flex-col items-center justify-center relative">
+                            <span class="font-mono text-[10px] text-mutedInk uppercase tracking-wider mb-1">Fantă sinaptică</span>
+                            <div id="synapse-cleft-zone" class="w-full h-36 border-x border-dashed border-[#CBD5E1] relative flex items-center justify-center">
+                                <span id="syn-cleft-placeholder" class="text-xs text-mutedInk text-center px-2">Alege un tip de stimulare de mai sus</span>
+                            </div>
+                        </div>
+
+                        <!-- Neuronul Postsinaptic + Nucleul -->
+                        <div id="syn-post-card" class="w-1/3 h-full rounded-xl bg-botanic/5 border border-botanic/25 p-3.5 flex flex-col justify-between z-10 transition-colors duration-300">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="font-mono text-[11px] font-bold text-botanic">POSTSINAPTIC</span>
+                                <span id="syn-ampa-count" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white border border-[#E5E0D8] text-slateInk">Receptori: 2</span>
+                            </div>
+
+                            <!-- Nucleul cu factorul CREB -->
+                            <div id="syn-nucleus" class="my-auto mx-auto w-24 h-24 rounded-full bg-white border-2 border-[#CBD5E1] flex flex-col items-center justify-center text-center p-2 transition-all duration-300">
+                                <span class="font-mono text-[9px] text-mutedInk uppercase">Nucleu</span>
+                                <span id="syn-creb-label" class="font-serif text-xs font-bold text-mutedInk mt-0.5">CREB inactiv</span>
+                            </div>
+
+                            <div id="syn-bdnf-label" class="font-mono text-[11px] text-mutedInk text-right">Proteina BDNF: nivel bazal</div>
+                        </div>
+                    </div>
+
+                    <!-- Explicația etapelor moleculare -->
+                    <div class="lg:col-span-4 bg-paperTint/60 rounded-xl p-4 border border-[#E5E0D8] h-full flex flex-col justify-between space-y-3">
+                        <div>
+                            <div class="font-mono text-[11px] text-terracotta font-semibold uppercase">Ce se întâmplă în neuron:</div>
+                            <h4 id="syn-step-title" class="font-serif text-lg font-bold text-slateInk mt-1">Sinapsă în stare de repaus</h4>
+                            <p id="syn-step-desc" class="text-xs text-mutedInk mt-2 leading-relaxed">
+                                Când nu învățăm activ, canalele receptorilor NMDA sunt blocate de ioni de Magneziu (Mg²⁺). Informația nu ajunge până la ADN-ul din nucleu.
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-[#E5E0D8] space-y-1.5 font-mono text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-mutedInk">Ioni Ca²⁺ intrați:</span>
+                                <span id="syn-val-ca" class="font-semibold text-slateInk">Minim</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-mutedInk">Transcripție ADN:</span>
+                                <span id="syn-val-dna" class="font-semibold text-slateInk">Oprită</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-mutedInk">Rezultat memorie:</span>
+                                <span id="syn-val-res" class="font-semibold text-slateInk">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CAPITOLUL 4: EPIGENETICA ==================== -->
+        <section id="capitol-4" class="scroll-mt-20 space-y-6">
+            <div class="border-b-2 border-botanic/20 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="font-mono text-xs font-semibold text-botanic uppercase tracking-wider">Capitolul IV • Reglarea Expresiei Genice</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slateInk mt-1">Epigenetica – cum experiențele „pornesc” sau „opresc” genele</h2>
+                </div>
+                <span class="font-mono text-xs text-mutedInk bg-paperTint px-3 py-1 rounded-md border border-[#E5E0D8]">
+                    Metilarea ADN • Acetilarea Histonelor
+                </span>
+            </div>
+
+            <div class="lab-card rounded-2xl p-6 sm:p-7">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 space-y-4">
+                        <p class="text-sm text-mutedInk leading-relaxed">
+                            Dacă ADN-ul este ca o carte de bucate, <strong class="text-slateInk">epigenetica</strong> reprezintă semnele de carte care îi spun celulei ce pagini să citească și peste care să sară. Modificările epigenetice <strong>nu schimbă literele ADN (A, T, C, G)</strong>, dar controlează cât de strâns este înfășurat ADN-ul pe proteinele numite <strong class="text-slateInk">histone</strong>.
+                        </p>
+
+                        <!-- Slidere stil de viață -> efect epigenetic -->
+                        <div class="bg-paperTint/70 p-4 rounded-xl border border-[#E5E0D8] space-y-3.5">
+                            <div class="font-mono text-xs font-bold text-slateInk">Testează influența stilului de viață:</div>
+                            
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium text-slateInk">Somn & Mișcare fizică:</span>
+                                    <span id="epi-sleep-val" class="font-mono font-bold text-botanic">Ridicat (8h)</span>
+                                </div>
+                                <input type="range" id="epi-sleep-slider" min="1" max="10" value="8" class="w-full notebook-slider">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium text-slateInk">Nivel de stres cronic:</span>
+                                    <span id="epi-stress-val" class="font-mono font-bold text-terracotta">Scăzut (2/10)</span>
+                                </div>
+                                <input type="range" id="epi-stress-slider" min="1" max="10" value="2" class="w-full notebook-slider">
+                            </div>
+                        </div>
+
+                        <div id="epi-explanation" class="p-3.5 rounded-xl bg-botanic/5 border border-botanic/20 text-xs text-slateInk leading-relaxed">
+                            <strong>Eucromatină (Cromatină relaxată):</strong> Somnul și mișcarea stimulează <em>acetilarea histonelor (+Ac)</em>. Fibra de ADN se desface, permițând enzimei ARN-polimeraza să citească gena <em>BDNF</em> și să susțină memoria.
+                        </div>
+                    </div>
+
+                    <!-- Diagrama Interactivă a Cromatinei / Nucleozomilor -->
+                    <div class="lg:col-span-7 bg-paper rounded-xl p-5 border border-[#E5E0D8] flex flex-col justify-between h-64">
+                        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                            <span id="epi-state-title" class="font-bold text-botanic">STARE: EUCROMATINĂ (GENĂ ACTIVĂ)</span>
+                            <span id="epi-enzyme-badge" class="px-2.5 py-0.5 rounded bg-botanic/10 text-botanic font-semibold">ARN-Polimeraza: Acces liber</span>
+                        </div>
+
+                        <!-- Nucleozomi vizuali -->
+                        <div class="my-auto flex items-center justify-around px-4 relative py-6">
+                            <!-- Firul de ADN -->
+                            <div class="absolute left-6 right-6 h-1.5 bg-inkBlue/30 rounded-full"></div>
+
+                            <!-- 4 Histone / Nucleozomi -->
+                            <div class="histone-spool relative z-10 flex flex-col items-center" style="transform: translateX(-20px);">
+                                <div class="w-12 h-12 rounded-full bg-white border-2 border-botanic flex items-center justify-center shadow-xs">
+                                    <span class="font-mono text-[10px] font-bold text-slateInk">H3/H4</span>
+                                </div>
+                                <span class="epi-chem-tag mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-botanic/15 text-botanic font-bold">+Ac</span>
+                            </div>
+
+                            <div class="histone-spool relative z-10 flex flex-col items-center" style="transform: translateX(-7px);">
+                                <div class="w-12 h-12 rounded-full bg-white border-2 border-botanic flex items-center justify-center shadow-xs">
+                                    <span class="font-mono text-[10px] font-bold text-slateInk">H2A/B</span>
+                                </div>
+                                <span class="epi-chem-tag mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-botanic/15 text-botanic font-bold">+Ac</span>
+                            </div>
+
+                            <div class="histone-spool relative z-10 flex flex-col items-center" style="transform: translateX(7px);">
+                                <div class="w-12 h-12 rounded-full bg-white border-2 border-botanic flex items-center justify-center shadow-xs">
+                                    <span class="font-mono text-[10px] font-bold text-slateInk">H3/H4</span>
+                                </div>
+                                <span class="epi-chem-tag mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-botanic/15 text-botanic font-bold">+Ac</span>
+                            </div>
+
+                            <div class="histone-spool relative z-10 flex flex-col items-center" style="transform: translateX(20px);">
+                                <div class="w-12 h-12 rounded-full bg-white border-2 border-botanic flex items-center justify-center shadow-xs">
+                                    <span class="font-mono text-[10px] font-bold text-slateInk">H2A/B</span>
+                                </div>
+                                <span class="epi-chem-tag mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-botanic/15 text-botanic font-bold">+Ac</span>
+                            </div>
+                        </div>
+
+                        <div class="text-center font-mono text-[11px] text-mutedInk border-t border-[#E5E0D8] pt-2.5">
+                            <span class="text-botanic font-bold">+Ac</span> = Acetilare histone (relaxează ADN-ul) &nbsp;•&nbsp; <span class="text-terracotta font-bold">-CH₃</span> = Metilare ADN (blochează transcripția)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MINI-LABORATOR ADN INTERACTIV ==================== -->
+        <section id="laborator-adn" class="scroll-mt-20 space-y-6">
+            <div class="border-b-2 border-inkBlue/20 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="font-mono text-xs font-semibold text-inkBlue uppercase tracking-wider">Aplicație Practică • Sinteza Proteinelor</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slateInk mt-1">Mini-Laborator ADN: Mutația Val66Met în gena <em>BDNF</em></h2>
+                </div>
+                <span class="font-mono text-xs text-mutedInk bg-paperTint px-3 py-1 rounded-md border border-[#E5E0D8]">
+                    Transcripție (ADN → ARNm) & Translație
+                </span>
+            </div>
+
+            <div class="lab-card rounded-2xl p-6 sm:p-7 space-y-5">
+                <p class="text-sm text-mutedInk leading-relaxed">
+                    Mai jos este un fragment real din gena umană <strong class="text-slateInk">BDNF</strong> (codonul 66). În populația umană există un polimorfism frecvent (numit <em>rs6265</em>): o singură literă din ADN se schimbă (mutație punctiformă de tip substituție), modificând aminoacidul din proteina finală. Testează ambele variante:
+                </p>
+
+                <!-- Butoane selectare alelă -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button id="lab-btn-val" onclick="setLabMutation('val')" class="flex-1 py-2.5 px-4 rounded-xl bg-inkBlue text-white font-mono text-xs font-semibold transition shadow-xs">
+                        1. Alela Standard (Val66 • Codon ADN: CAC)
+                    </button>
+                    <button id="lab-btn-met" onclick="setLabMutation('met')" class="flex-1 py-2.5 px-4 rounded-xl bg-paperTint hover:bg-[#E5E0D8] text-slateInk border border-[#D6D3CD] font-mono text-xs font-semibold transition">
+                        2. Introdu Mutația Punctiformă (Met66 • Codon ADN: TAC)
+                    </button>
+                </div>
+
+                <!-- Tabela de Transcripție & Translație -->
+                <div class="bg-paper rounded-xl p-5 border border-[#E5E0D8] font-mono text-xs sm:text-sm space-y-3.5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-[#E5E0D8] pb-2.5">
+                        <span class="text-mutedInk text-xs">Catena ADN matriță (3' → 5'):</span>
+                        <span id="lab-dna-strand" class="font-bold text-inkBlue tracking-wider">3'- TAC — GGA — <span class="px-2 py-0.5 rounded bg-inkBlue/15 text-inkBlue">CAC</span> — TTC — ACT -5'</span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-[#E5E0D8] pb-2.5">
+                        <span class="text-mutedInk text-xs">ARNm mesager transcris (5' → 3'):</span>
+                        <span id="lab-mrna-strand" class="font-bold text-botanic tracking-wider">5'- AUG — CCU — <span class="px-2 py-0.5 rounded bg-botanic/15 text-botanic">GUG</span> — AAG — UGA -3'</span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                        <span class="text-mutedInk text-xs">Secvența de aminoacizi (Proteina):</span>
+                        <span id="lab-protein-strand" class="font-bold text-slateInk">Met — Pro — <span class="text-botanic underline decoration-2">Valină (Val66)</span> — Lys — STOP</span>
+                    </div>
+                </div>
+
+                <div id="lab-consequence" class="p-4 rounded-xl bg-botanic/5 border border-botanic/20 text-xs sm:text-sm text-slateInk leading-relaxed">
+                    <strong>Efect biologic (Alela Val66):</strong> Codonul <span class="font-mono font-bold">GUG</span> din ARNm codifică aminoacidul <em>Valină</em>. Proteina BDNF este împachetată și eliberată normal în sinapsele din hipocamp, susținând o memorie episodică eficientă.
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== EVALUARE (QUIZ) & FIȘA DE PROIECT ==================== -->
+        <section id="evaluare" class="scroll-mt-20 space-y-6">
+            <div class="border-b-2 border-botanic/20 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="font-mono text-xs font-semibold text-botanic uppercase tracking-wider">Verificarea Cunoștințelor & Concluzii</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slateInk mt-1">Mini-test pentru colegi și fișa proiectului</h2>
+                </div>
+                <button onclick="window.print()" class="no-print self-start sm:self-auto px-4 py-2 rounded-lg bg-white border border-[#D6D3CD] hover:bg-paperTint text-xs font-semibold text-slateInk transition flex items-center gap-2">
+                    <i class="fa-solid fa-file-pdf text-terracotta"></i> Salvează PDF / Tipărește Fișa
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Test Interactiv (7 întrebări) -->
+                <div class="lg:col-span-7 lab-card rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between border-b border-[#E5E0D8] pb-3">
+                        <span id="quiz-step-counter" class="font-mono text-xs font-bold text-botanic">ÎNTREBAREA 1 DIN 7</span>
+                        <span id="quiz-live-score" class="font-mono text-xs bg-paperTint px-3 py-1 rounded-full border border-[#E5E0D8] font-semibold text-slateInk">Punctaj: 0 / 7</span>
+                    </div>
+
+                    <div id="quiz-body" class="space-y-4">
+                        <h3 id="quiz-q-title" class="font-serif text-lg font-bold text-slateInk leading-snug"></h3>
+                        <div id="quiz-choices" class="space-y-2.5"></div>
+                        <div id="quiz-explanation-box" class="hidden p-3.5 rounded-xl text-xs leading-relaxed"></div>
+                        <div class="pt-2 flex justify-end">
+                            <button id="quiz-btn-next" onclick="handleNextQuiz()" class="hidden px-4 py-2 rounded-lg bg-botanic text-white text-xs font-semibold hover:bg-botanicLight transition">
+                                Întrebarea următoare <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fișa de Concluzii & Bibliografie -->
+                <div class="lg:col-span-5 lab-card rounded-2xl p-6 bg-paperTint/40 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-terracotta/10 text-terracotta font-mono text-xs font-semibold">Concluzii personale</span>
+                        <h3 class="font-serif text-xl font-bold text-slateInk">Ce am înțeles realizând acest proiect?</h3>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-mutedInk leading-relaxed">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-botanic mt-1"></i>
+                                <span><strong class="text-slateInk">Genele oferă potențialul, mediul îl modelează:</strong> Nu există o genă unică pentru inteligență sau comportament, ci mii de gene care interacționează continuu cu educația și familia.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-botanic mt-1"></i>
+                                <span><strong class="text-slateInk">Învățarea modifică fizic creierul:</strong> Repetiția activează gene precum <em>CREB1</em> și <em>BDNF</em>, construind conexiuni sinaptice reale.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-botanic mt-1"></i>
+                                <span><strong class="text-slateInk">Stilul de viață contează epigenetic:</strong> Somnul, mișcarea și gestionarea stresului influențează modul în care celulele noastre citesc ADN-ul.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-white border border-[#E5E0D8] space-y-2 text-xs">
+                        <div class="flex justify-between font-mono">
+                            <span class="text-mutedInk">Autor proiect:</span>
+                            <span class="font-bold text-slateInk">Cristian Silion</span>
+                        </div>
+                        <div class="flex justify-between font-mono">
+                            <span class="text-mutedInk">Clasa:</span>
+                            <span class="font-bold text-botanic">a XII-a D</span>
+                        </div>
+                        <div class="pt-2 border-t border-[#E5E0D8] text-[11px] text-mutedInk leading-relaxed">
+                            <strong class="text-slateInk">Bibliografie consultată:</strong><br>
+                            1. Manual de Biologie pentru clasa a XII-a (Cap. Genetică Umană).<br>
+                            2. Robert Plomin – <em>Blueprint: Cum ne modelează ADN-ul personalitatea</em>.<br>
+                            3. Eric Kandel – <em>În căutarea memoriei</em> (mecanismele sinaptice LTP).<br>
+                            4. Avshalom Caspi et al. – Studii privind interacțiunea <em>MAOA</em> × mediu.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-[#E5E0D8] bg-white py-6 px-4 text-center">
+        <div class="max-w-4xl mx-auto space-y-1">
+            <div class="font-serif font-bold text-slateInk text-sm">
+                Determinantul genetic în inteligență, comportament și memorie
+            </div>
+            <p class="font-mono text-xs text-mutedInk">
+                Proiect la Biologie • Realizat de <span class="text-botanic font-semibold">Cristian Silion</span>, Clasa a XII-a D
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPTURI INTERACTIVE ==================== -->
+    <script>
+        // ---------------------------------------------------------
+        // 1. DIAGRAMA INTERACTIVĂ DUBLA ELICE ADN (STIL MANUAL)
+        // ---------------------------------------------------------
+        const dnaCanvas = document.getElementById('dna-helix-canvas');
+        const dnaCtx = dnaCanvas.getContext('2d');
+        let dnaAngleOffset = 0;
+        let dnaIsRotating = true;
+        let dnaRungs = []; // Stochează coordonatele treptelor pentru click
+
+        function resizeDnaCanvas() {
+            const wrapper = document.getElementById('dna-canvas-wrapper');
+            dnaCanvas.width = wrapper.clientWidth;
+            dnaCanvas.height = wrapper.clientHeight;
+        }
+
+        function drawDnaDiagram() {
+            dnaCtx.clearRect(0, 0, dnaCanvas.width, dnaCanvas.height);
+            const w = dnaCanvas.width;
+            const h = dnaCanvas.height;
+            const centerY = h / 2 - 8;
+            const numPairs = 14;
+            const marginX = 36;
+            const stepX = (w - marginX * 2) / (numPairs - 1);
+            dnaRungs = [];
+
+            if (dnaIsRotating) {
+                dnaAngleOffset += 0.022;
+            }
+
+            const baseSequence = ['AT', 'CG', 'AT', 'GC', 'TA', 'CG', 'AT', 'GC', 'CG', 'TA', 'AT', 'GC', 'TA', 'CG'];
+
+            for (let i = 0; i < numPairs; i++) {
+                const x = marginX + i * stepX;
+                const phase = dnaAngleOffset + i * 0.42;
+                const y1 = centerY + Math.sin(phase) * 56;
+                const y2 = centerY + Math.sin(phase + Math.PI) * 56;
+                const depth1 = Math.cos(phase);
+                const depth2 = Math.cos(phase + Math.PI);
+                const pairType = baseSequence[i % baseSequence.length];
+                const isAT = pairType.includes('A');
+
+                dnaRungs.push({ x, y1, y2, type: isAT ? 'AT' : 'CG' });
+
+                // Puntea de hidrogen dintre baze
+                dnaCtx.beginPath();
+                dnaCtx.strokeStyle = isAT ? '#93C5FD' : '#6EE7B7';
+                dnaCtx.lineWidth = 2;
+                if (isAT) {
+                    dnaCtx.setLineDash([4, 3]); // 2 legături simbolizate
+                } else {
+                    dnaCtx.setLineDash([]); // 3 legături solide
+                }
+                dnaCtx.moveTo(x, y1);
+                dnaCtx.lineTo(x, y2);
+                dnaCtx.stroke();
+                dnaCtx.setLineDash([]);
+
+                // Nucleotidul 1 (Catena 3'-5' - Albastru cerneală)
+                dnaCtx.beginPath();
+                dnaCtx.arc(x, y1, 5 + depth1 * 1.5, 0, Math.PI * 2);
+                dnaCtx.fillStyle = '#1E3A8A';
+                dnaCtx.fill();
+
+                // Nucleotidul 2 (Catena 5'-3' - Verde botanic)
+                dnaCtx.beginPath();
+                dnaCtx.arc(x, y2, 5 + depth2 * 1.5, 0, Math.PI * 2);
+                dnaCtx.fillStyle = '#1B4332';
+                dnaCtx.fill();
+
+                // Literele bazelor azotate când sunt în prim-plan
+                if (Math.abs(y1 - y2) > 55) {
+                    dnaCtx.font = '600 10px "JetBrains Mono", monospace';
+                    dnaCtx.textAlign = 'center';
+                    dnaCtx.fillStyle = '#1E3A8A';
+                    dnaCtx.fillText(pairType[0], x, y1 + (y1 < y2 ? -10 : 16));
+                    dnaCtx.fillStyle = '#1B4332';
+                    dnaCtx.fillText(pairType[1], x, y2 + (y2 < y1 ? -10 : 16));
+                }
+            }
+
+            requestAnimationFrame(drawDnaDiagram);
+        }
+
+        function toggleDnaRotation() {
+            dnaIsRotating = !dnaIsRotating;
+            const btn = document.getElementById('dna-pause-btn');
+            btn.innerHTML = dnaIsRotating 
+                ? '<i class="fa-solid fa-pause mr-1"></i>Pauză' 
+                : '<i class="fa-solid fa-play mr-1"></i>Pornește';
+        }
+
+        function selectBasePair(type) {
+            const title = document.getElementById('bp-title');
+            const bonds = document.getElementById('bp-bonds');
+            const desc = document.getElementById('bp-desc');
+
+            if (type === 'AT') {
+                title.textContent = 'Perechea Adenină (A) — Timină (T)';
+                title.className = 'font-mono font-bold text-inkBlue';
+                bonds.textContent = '2 legături de hidrogen';
+                desc.textContent = 'Conform regulii complementarității bazelor (Chargaff), o bază purinică (Adenina) se leagă întotdeauna de o bază pirimidinică (Timina) prin două punți de hidrogen (A=T).';
+            } else {
+                title.textContent = 'Perechea Citozină (C) — Guanină (G)';
+                title.className = 'font-mono font-bold text-botanic';
+                bonds.textContent = '3 legături de hidrogen';
+                desc.textContent = 'Citozina (pirimidină) se leagă de Guanină (purină) prin trei legături de hidrogen (C≡G), oferind o stabilitate termică mai mare regiunilor bogate în G-C din ADN.';
+            }
+        }
+
+        dnaCanvas.addEventListener('click', (e) => {
+            const rect = dnaCanvas.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            let closest = null;
+            let minDist = 30;
+            dnaRungs.forEach(r => {
+                const d = Math.abs(r.x - clickX);
+                if (d < minDist) {
+                    minDist = d;
+                    closest = r;
+                }
+            });
+            if (closest) {
+                selectBasePair(closest.type);
+            }
+        });
+
+        window.addEventListener('resize', resizeDnaCanvas);
+
+        // ---------------------------------------------------------
+        // 2. SIMULATOR EFECTUL WILSON & CURBA LUI GAUSS
+        // ---------------------------------------------------------
+        const sliderAge = document.getElementById('slider-age');
+        const sliderEnv = document.getElementById('slider-env');
+
+        function buildGaussPath(meanX, sd, maxH, baseY) {
+            let path = `M 45 ${baseY} `;
+            for (let x = 45; x <= 575; x += 4) {
+                const z = (x - meanX) / sd;
+                const y = baseY - maxH * Math.exp(-0.5 * z * z);
+                path += `L ${x} ${y.toFixed(1)} `;
+            }
+            path += `L 575 ${baseY} Z`;
+            return path;
+        }
+
+        function updateWilsonChart() {
+            const age = parseInt(sliderAge.value);
+            const env = parseInt(sliderEnv.value);
+
+            // Model matematic simplificat al Efectului Wilson
+            const h2 = Math.min(80, Math.round(32 + 12 * Math.log(age)));
+            const c2 = Math.max(5, Math.round(52 - 11.5 * Math.log(age)));
+            const envInfluence = (100 - h2) / 100;
+            const estimatedIq = Math.round(100 + env * (0.5 + envInfluence * 0.65));
+
+            document.getElementById('label-age').textContent = `${age} ani`;
+            document.getElementById('wilson-h2').textContent = `${h2}%`;
+            document.getElementById('wilson-c2').textContent = `${c2}%`;
+            document.getElementById('wilson-iq').textContent = estimatedIq;
+
+            let envText = 'Obișnuit (0 SD)';
+            if (env >= 15) envText = 'Educație intensivă (+1.5 SD)';
+            else if (env > 3) envText = 'Stimulant (+0.8 SD)';
+            else if (env <= -10) envText = 'Defavorizat (-1.2 SD)';
+            else if (env < -2) envText = 'Sub medie (-0.5 SD)';
+            document.getElementById('label-env').textContent = envText;
+
+            const noteBox = document.getElementById('wilson-note');
+            if (age < 14) {
+                noteBox.innerHTML = `<strong>Observație la ${age} ani:</strong> În copilărie, mediul familial și școala (<em>c² = ${c2}%</em>) au o influență foarte mare asupra performanței cognitive, apropiată de cea a genelor (<em>h² = ${h2}%</em>).`;
+            } else if (age < 30) {
+                noteBox.innerHTML = `<strong>Observație la ${age} ani:</strong> Apare <em>Efectul Wilson</em> — tânărul își alege singur activitățile și prietenii în acord cu înclinațiile sale genetice, astfel că <em>h²</em> urcă la <strong>${h2}%</strong>.`;
+            } else {
+                noteBox.innerHTML = `<strong>Observație la ${age} ani:</strong> La maturitate, efectul mediului familial din copilărie scade mult (<em>c² = ${c2}%</em>), iar diferențele dintre indivizi reflectă în proporție de <strong>${h2}%</strong> profilul poligenic.`;
+            }
+
+            // Desenare curbe SVG
+            document.getElementById('gauss-ref').setAttribute('d', buildGaussPath(315, 62, 140, 195));
+            const shiftedX = 315 + (estimatedIq - 100) * 3.5;
+            document.getElementById('gauss-dyn').setAttribute('d', buildGaussPath(shiftedX, 62, 140, 195));
+
+            const meanLine = document.getElementById('gauss-mean-line');
+            meanLine.setAttribute('x1', shiftedX);
+            meanLine.setAttribute('x2', shiftedX);
+
+            const meanText = document.getElementById('gauss-mean-text');
+            meanText.setAttribute('x', shiftedX);
+            meanText.textContent = `IQ Mediu: ${estimatedIq}`;
+
+            // Bare h2 și c2
+            const h2Height = (h2 / 100) * 135;
+            const rectH2 = document.getElementById('rect-h2');
+            rectH2.setAttribute('y', 195 - h2Height);
+            rectH2.setAttribute('height', h2Height);
+
+            const c2Height = (c2 / 100) * 135;
+            const rectC2 = document.getElementById('rect-c2');
+            rectC2.setAttribute('y', 195 - c2Height);
+            rectC2.setAttribute('height', c2Height);
+        }
+
+        sliderAge.addEventListener('input', updateWilsonChart);
+        sliderEnv.addEventListener('input', updateWilsonChart);
+
+        // ---------------------------------------------------------
+        // 3. SIMULATOR GENOTIP × MEDIU (COMPORTAMENT)
+        // ---------------------------------------------------------
+        const gxeGenes = [
+            {
+                id: 'maoa',
+                code: 'MAOA',
+                chr: 'Cromozomul X (Xp11.3)',
+                fullName: 'Monoaminoxidaza A',
+                role: 'Descompune serotonina și dopamina în sinapse',
+                calmText: 'Într-o familie echilibrată, persoanele cu varianta <strong>MAOA-L</strong> (activitate enzimatică mai scăzută) au un comportament absolut normal și o bună capacitate de adaptare.',
+                stressText: 'Studiul celebrului genetician <em>Avshalom Caspi</em> a arătat că varianta <strong>MAOA-L</strong> crește riscul de impulsivitate și agresivitate <strong>doar dacă</strong> persoana a suferit traume sau abuzuri severe în copilărie. Fără stres sever, gena nu produce acest efect.',
+                calmRisk: 15,
+                stressRisk: 82
+            },
+            {
+                id: 'slc6a4',
+                code: 'SLC6A4',
+                chr: 'Cromozomul 17 (17q11)',
+                fullName: 'Transportorul Serotoninei',
+                role: 'Reglează recaptarea serotoninei (echilibrul emoțional)',
+                calmText: 'Psihologii numesc alela scurtă (<strong>5-HTTLPR S</strong>) „gena orhidee”: într-un mediu cald și încurajator, acești tineri sunt foarte empatici, creativi și receptivi la lucrurile pozitive.',
+                stressText: 'În condiții de stres prelungit, purtătorii alelei scurte (<strong>S</strong>) au o sensibilitate mai mare a amigdalei cerebrale, fiind mai predispuși la anxietate decât cei cu alela lungă (L).',
+                calmRisk: 20,
+                stressRisk: 78
+            },
+            {
+                id: 'drd4',
+                code: 'DRD4',
+                chr: 'Cromozomul 11 (11p15)',
+                fullName: 'Receptorul Dopaminic D4',
+                role: 'Implicat în motivație, curiozitate și recompensă',
+                calmText: 'Varianta <strong>DRD4-7R</strong> stimulează curiozitatea, dorința de explorare, gândirea originală și adaptabilitatea la situații noi într-un mediu educațional bine structurat.',
+                stressText: 'Într-un mediu haotic, fără reguli clare, sensibilitatea mai redusă a receptorului <strong>7R</strong> la dopamină poate favoriza deficitul de atenție (ADHD) și căutarea impulsivă de senzații.',
+                calmRisk: 25,
+                stressRisk: 74
+            },
+            {
+                id: 'oxtr',
+                code: 'OXTR',
+                chr: 'Cromozomul 3 (3p25)',
+                fullName: 'Receptorul Oxitocinei',
+                role: 'Mediază empatia, încrederea și legăturile sociale',
+                calmText: 'Genotipul <strong>GG</strong> (polimorfismul rs53576) favorizează o citire mai fină a emoțiilor celorlalți, spiritul de echipă și comportamentul prosocial în grupul de prieteni.',
+                stressText: 'Fiind foarte orientați spre relațiile sociale, purtătorii genotipului <strong>GG</strong> resimt mai acut respingerea sau izolarea socială, dar își revin rapid când primesc sprijin.',
+                calmRisk: 12,
+                stressRisk: 48
+            }
+        ];
+
+        let activeGxEGene = 'maoa';
+        let activeGxEEnv = 'calm';
+
+        function renderGxESection() {
+            const grid = document.getElementById('gxe-gene-grid');
+            grid.innerHTML = gxeGenes.map(item => {
+                const selected = item.id === activeGxEGene;
+                return `
+                    <button onclick="chooseGxEGene('${item.id}')" class="text-left p-4 rounded-xl border transition ${selected ? 'bg-inkBlue/5 border-inkBlue shadow-xs' : 'bg-paper border-[#E5E0D8] hover:border-[#CBD5E1]'}">
+                        <div class="font-mono text-[11px] ${selected ? 'text-inkBlue font-bold' : 'text-mutedInk'}">${item.chr}</div>
+                        <div class="font-serif text-xl font-bold text-slateInk mt-0.5">${item.code}</div>
+                        <div class="text-xs text-mutedInk mt-1 line-clamp-1">${item.fullName}</div>
+                    </button>
+                `;
+            }).join('');
+
+            const gene = gxeGenes.find(g => g.id === activeGxEGene);
+            const isCalm = activeGxEEnv === 'calm';
+            const percent = isCalm ? gene.calmRisk : gene.stressRisk;
+            const barClass = isCalm ? 'bg-botanic' : 'bg-terracotta';
+
+            document.getElementById('gxe-result-panel').innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-8 space-y-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded bg-inkBlue/10 text-inkBlue font-mono text-xs font-bold">${gene.code}</span>
+                            <span class="text-xs text-mutedInk font-medium">${gene.role}</span>
+                        </div>
+                        <h4 class="font-serif text-lg font-bold text-slateInk">${gene.fullName} în contextul selectat:</h4>
+                        <p class="text-sm text-slateInk leading-relaxed">
+                            ${isCalm ? gene.calmText : gene.stressText}
+                        </p>
+                    </div>
+                    <div class="lg:col-span-4 bg-white p-4 rounded-xl border border-[#E5E0D8] space-y-2.5">
+                        <div class="flex justify-between text-xs font-mono">
+                            <span class="text-mutedInk">Vulnerabilitate la stres:</span>
+                            <span class="font-bold ${isCalm ? 'text-botanic' : 'text-terracotta'}">${percent}%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-paperTint rounded-full overflow-hidden">
+                            <div class="h-full ${barClass} transition-all duration-500 rounded-full" style="width: ${percent}%"></div>
+                        </div>
+                        <div class="text-[11px] text-mutedInk">
+                            Mediu ales: <strong class="text-slateInk">${isCalm ? 'Familie & școală echilibrată' : 'Stres cronic / lipsă de suport'}</strong>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function chooseGxEGene(id) {
+            activeGxEGene = id;
+            renderGxESection();
+        }
+
+        function setGxEEnv(env) {
+            activeGxEEnv = env;
+            const btnCalm = document.getElementById('env-btn-calm');
+            const btnStress = document.getElementById('env-btn-stress');
+            if (env === 'calm') {
+                btnCalm.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-botanic text-white shadow-xs transition';
+                btnStress.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-mutedInk hover:text-slateInk transition';
+            } else {
+                btnStress.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-terracotta text-white shadow-xs transition';
+                btnCalm.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-mutedInk hover:text-slateInk transition';
+            }
+            renderGxESection();
+        }
+
+        // ---------------------------------------------------------
+        // 4. SIMULATOR SINAPSĂ & MEMORIE (LTP)
+        // ---------------------------------------------------------
+        function runSynapseDemo(type) {
+            const cleftZone = document.getElementById('synapse-cleft-zone');
+            const placeholder = document.getElementById('syn-cleft-placeholder');
+            if (placeholder) placeholder.style.display = 'none';
+
+            const vesicleCount = type === 'strong' ? 15 : 4;
+            for (let i = 0; i < vesicleCount; i++) {
+                setTimeout(() => {
+                    const dot = document.createElement('div');
+                    const dy = (Math.random() - 0.5) * 80;
+                    dot.style.setProperty('--dy', `${dy}px`);
+                    dot.className = `vesicle-dot absolute left-1 w-2.5 h-2.5 rounded-full ${type === 'strong' ? 'bg-botanic' : 'bg-inkBlue'}`;
+                    dot.style.top = `${25 + Math.random() * 50}%`;
+                    cleftZone.appendChild(dot);
+                    setTimeout(() => dot.remove(), 1350);
+                }, i * 70);
+            }
+
+            const preStatus = document.getElementById('syn-pre-status');
+            const postCard = document.getElementById('syn-post-card');
+            const ampaCount = document.getElementById('syn-ampa-count');
+            const nucleus = document.getElementById('syn-nucleus');
+            const crebLabel = document.getElementById('syn-creb-label');
+            const bdnfLabel = document.getElementById('syn-bdnf-label');
+
+            const stepTitle = document.getElementById('syn-step-title');
+            const stepDesc = document.getElementById('syn-step-desc');
+            const valCa = document.getElementById('syn-val-ca');
+            const valDna = document.getElementById('syn-val-dna');
+            const valRes = document.getElementById('syn-val-res');
+
+            if (type === 'weak') {
+                preStatus.textContent = 'Stare: Impuls slab';
+                postCard.className = 'w-1/3 h-full rounded-xl bg-inkBlue/5 border border-inkBlue/30 p-3.5 flex flex-col justify-between z-10 transition-colors duration-300';
+                ampaCount.textContent = 'Receptori: 2';
+                nucleus.className = 'my-auto mx-auto w-24 h-24 rounded-full bg-white border-2 border-[#CBD5E1] flex flex-col items-center justify-center text-center p-2 transition-all duration-300';
+                crebLabel.textContent = 'CREB inactiv';
+                crebLabel.className = 'font-serif text-xs font-bold text-mutedInk mt-0.5';
+                bdnfLabel.textContent = 'Proteina BDNF: nivel bazal';
+
+                stepTitle.textContent = 'Memorie de scurtă durată (efemeră)';
+                stepDesc.textContent = 'O singură lectură rapidă eliberează puțin glutamat. Ionii de Magneziu rămân în receptorii NMDA, semnalul nu ajunge la nucleu și informația se uită în câteva ore.';
+                valCa.textContent = 'Scăzut';
+                valCa.className = 'font-semibold text-mutedInk';
+                valDna.textContent = 'Neactivată';
+                valDna.className = 'font-semibold text-mutedInk';
+                valRes.textContent = 'Uitată rapid';
+                valRes.className = 'font-semibold text-terracotta';
+            } else {
+                preStatus.textContent = 'Stare: Stimulare repetată!';
+                postCard.className = 'w-1/3 h-full rounded-xl bg-botanic/12 border-2 border-botanic p-3.5 flex flex-col justify-between z-10 transition-colors duration-300';
+                ampaCount.textContent = 'Receptori: 8 (4x)';
+                nucleus.className = 'my-auto mx-auto w-24 h-24 rounded-full bg-botanic text-white border-2 border-botanic flex flex-col items-center justify-center text-center p-2 shadow-sm transition-all duration-300';
+                crebLabel.textContent = 'CREB1 ACTIVAT!';
+                crebLabel.className = 'font-serif text-xs font-bold text-white mt-0.5';
+                bdnfLabel.textContent = 'Proteina BDNF: SINTEZĂ MARE';
+
+                stepTitle.textContent = 'Potențare pe Termen Lung (LTP)';
+                stepDesc.textContent = 'Repetiția elimină blocajul de Mg²⁺ din receptorii NMDA, permițând intrarea ionilor de Ca²⁺. Aceștia activează factorul CREB1 în nucleu, care pornește gena BDNF și construiește noi receptori!';
+                valCa.textContent = 'Influx masiv Ca²⁺';
+                valCa.className = 'font-semibold text-botanic';
+                valDna.textContent = 'Gena BDNF pornită';
+                valDna.className = 'font-semibold text-botanic';
+                valRes.textContent = 'Memorie stabilă!';
+                valRes.className = 'font-semibold text-botanic';
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 5. EPIGENETICA: SLIDERE STIL DE VIAȚĂ -> CROMATINĂ
+        // ---------------------------------------------------------
+        const epiSleepSlider = document.getElementById('epi-sleep-slider');
+        const epiStressSlider = document.getElementById('epi-stress-slider');
+
+        function updateEpigeneticDiagram() {
+            const sleep = parseInt(epiSleepSlider.value);
+            const stress = parseInt(epiStressSlider.value);
+
+            document.getElementById('epi-sleep-val').textContent = sleep >= 7 ? `Optim (${sleep}h)` : `Insuficient (${sleep}h)`;
+            document.getElementById('epi-stress-val').textContent = stress >= 6 ? `Ridicat (${stress}/10)` : `Scăzut (${stress}/10)`;
+
+            // Scor de deschidere a cromatinei
+            const openness = sleep - stress;
+            const spools = document.querySelectorAll('.histone-spool');
+            const tags = document.querySelectorAll('.epi-chem-tag');
+            const stateTitle = document.getElementById('epi-state-title');
+            const enzymeBadge = document.getElementById('epi-enzyme-badge');
+            const expBox = document.getElementById('epi-explanation');
+
+            if (openness >= 0) {
+                const spread = [-22, -8, 8, 22];
+                spools.forEach((s, idx) => {
+                    s.style.transform = `translateX(${spread[idx]}px) scale(1)`;
+                    s.querySelector('div').className = 'w-12 h-12 rounded-full bg-white border-2 border-botanic flex items-center justify-center shadow-xs';
+                });
+                tags.forEach(t => {
+                    t.textContent = '+Ac';
+                    t.className = 'epi-chem-tag mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-botanic/15 text-botanic font-bold';
+                });
+                stateTitle.textContent = 'STARE: EUCROMATINĂ (GENĂ ACTIVĂ)';
+                stateTitle.className = 'font-bold text-botanic';
+                enzymeBadge.textContent = 'ARN-Polimeraza: Acces liber';
+                enzymeBadge.className = 'px-2.5 py-0.5 rounded bg-botanic/10 text-botanic font-semibold';
+                expBox.className = 'p-3.5 rounded-xl bg-botanic/5 border border-botanic/20 text-xs text-slateInk leading-relaxed';
+                expBox.innerHTML = '<strong>Eucromatină (Cromatină relaxată):</strong> Somnul și mișcarea stimulează <em>acetilarea histonelor (+Ac)</em>. Fibra de ADN se desface, permițând enzimei ARN-polimeraza să citească gena <em>BDNF</em> și să susțină memoria.';
+            } else {
+                const compact = [24, 8, -8, -24];
+                spools.forEach((s, idx) => {
+                    s.style.transform = `translateX(${compact[idx]}px) scale(0.92)`;
+                    s.querySelector('div').className = 'w-12 h-12 rounded-full bg-paperTint border-2 border-terracotta flex items-center justify-center';
+                });
+                tags.forEach(t => {
+                    t.textContent = '-CH₃';
+                    t.className = 'epi-chem-tag mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-terracotta/15 text-terracotta font-bold';
+                });
+                stateTitle.textContent = 'STARE: HETEROCROMATINĂ (GENĂ BLOCATĂ)';
+                stateTitle.className = 'font-bold text-terracotta';
+                enzymeBadge.textContent = 'ARN-Polimeraza: Blocată';
+                enzymeBadge.className = 'px-2.5 py-0.5 rounded bg-terracotta/10 text-terracotta font-semibold';
+                expBox.className = 'p-3.5 rounded-xl bg-terracotta/5 border border-terracotta/25 text-xs text-slateInk leading-relaxed';
+                expBox.innerHTML = '<strong>Heterocromatină (Cromatină condensată):</strong> Stresul cronic și lipsa somnului favorizează <em>metilarea ADN-ului (-CH₃)</em>. Nucleozomii se strâng laolaltă, iar celula nu mai poate citi eficient genele necesare memoriei.';
+            }
+        }
+
+        epiSleepSlider.addEventListener('input', updateEpigeneticDiagram);
+        epiStressSlider.addEventListener('input', updateEpigeneticDiagram);
+
+        // ---------------------------------------------------------
+        // 6. MINI-LABORATOR ADN: MUTAȚIA VAL66MET (BDNF)
+        // ---------------------------------------------------------
+        function setLabMutation(variant) {
+            const btnVal = document.getElementById('lab-btn-val');
+            const btnMet = document.getElementById('lab-btn-met');
+            const dnaEl = document.getElementById('lab-dna-strand');
+            const mrnaEl = document.getElementById('lab-mrna-strand');
+            const protEl = document.getElementById('lab-protein-strand');
+            const consEl = document.getElementById('lab-consequence');
+
+            if (variant === 'val') {
+                btnVal.className = 'flex-1 py-2.5 px-4 rounded-xl bg-inkBlue text-white font-mono text-xs font-semibold transition shadow-xs';
+                btnMet.className = 'flex-1 py-2.5 px-4 rounded-xl bg-paperTint hover:bg-[#E5E0D8] text-slateInk border border-[#D6D3CD] font-mono text-xs font-semibold transition';
+
+                dnaEl.innerHTML = `3'- TAC — GGA — <span class="px-2 py-0.5 rounded bg-inkBlue/15 text-inkBlue">CAC</span> — TTC — ACT -5'`;
+                mrnaEl.innerHTML = `5'- AUG — CCU — <span class="px-2 py-0.5 rounded bg-botanic/15 text-botanic">GUG</span> — AAG — UGA -3'`;
+                protEl.innerHTML = `Met — Pro — <span class="text-botanic underline decoration-2">Valină (Val66)</span> — Lys — STOP`;
+                consEl.className = 'p-4 rounded-xl bg-botanic/5 border border-botanic/20 text-xs sm:text-sm text-slateInk leading-relaxed';
+                consEl.innerHTML = `<strong>Efect biologic (Alela Val66):</strong> Codonul <span class="font-mono font-bold">GUG</span> din ARNm codifică aminoacidul <em>Valină</em>. Proteina BDNF este împachetată și eliberată normal în sinapsele din hipocamp, susținând o memorie episodică eficientă.`;
+            } else {
+                btnMet.className = 'flex-1 py-2.5 px-4 rounded-xl bg-terracotta text-white font-mono text-xs font-semibold transition shadow-xs';
+                btnVal.className = 'flex-1 py-2.5 px-4 rounded-xl bg-paperTint hover:bg-[#E5E0D8] text-slateInk border border-[#D6D3CD] font-mono text-xs font-semibold transition';
+
+                dnaEl.innerHTML = `3'- TAC — GGA — <span class="px-2 py-0.5 rounded bg-terracotta/15 text-terracotta">TAC</span> — TTC — ACT -5'`;
+                mrnaEl.innerHTML = `5'- AUG — CCU — <span class="px-2 py-0.5 rounded bg-terracotta/15 text-terracotta">AUG</span> — AAG — UGA -3'`;
+                protEl.innerHTML = `Met — Pro — <span class="text-terracotta underline decoration-2">Metionină (Met66)</span> — Lys — STOP`;
+                consEl.className = 'p-4 rounded-xl bg-terracotta/5 border border-terracotta/25 text-xs sm:text-sm text-slateInk leading-relaxed';
+                consEl.innerHTML = `<strong>Efect biologic (Mutația Met66):</strong> Înlocuirea Citozinei cu Timina în ADN schimbă codonul ARNm în <span class="font-mono font-bold">AUG</span> (<em>Metionină</em>). Această mutație sens greșit (missense) reduce cu ~20% secreția de BDNF în sinapse, făcând memoria ușor mai sensibilă la stres, dar putând fi compensată prin repetiție și mișcare.`;
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 7. MINI-TEST PENTRU COLEGI (7 ÎNTREBĂRI + NOTĂ 1-10)
+        // ---------------------------------------------------------
+        const quizQuestions = [
+            {
+                q: "1. De ce spunem că inteligența are o ereditate poligenică?",
+                options: [
+                    "Deoarece este determinată de o singură genă dominantă de pe cromozomul X",
+                    "Deoarece mii de gene diferite contribuie fiecare cu un efect mic la capacitatea cognitivă",
+                    "Deoarece se moștenește exclusiv pe linie maternă prin ADN-ul mitocondrial",
+                    "Deoarece nu este influențată deloc de mediul în care crește copilul"
+                ],
+                correct: 1,
+                exp: "Corect! Inteligența este un caracter cantitativ poligenic: numeroase gene (precum CHRM2, COMT, IGF2R) acționează cumulativ împreună cu educația."
+            },
+            {
+                q: "2. Ce arată «Efectul Wilson» privind evoluția influenței genetice odată cu vârsta?",
+                options: [
+                    "Heritabilitatea (h²) scade la zero după vârsta de 20 de ani",
+                    "Heritabilitatea (h²) crește de la ~40% în copilărie la 70–80% la maturitate",
+                    "Gemenii monozigoți devin complet diferiți genetic la bătrânețe",
+                    "Mediul familial este singurul factor care contează la adulți"
+                ],
+                correct: 1,
+                exp: "Exact! Pe măsură ce creștem, ne alegem activ mediile, cărțile și preocupările care corespund predispozițiilor noastre genetice."
+            },
+            {
+                q: "3. Ce demonstrează studiile celebre despre gena MAOA și comportament?",
+                options: [
+                    "Că gena MAOA determină agresivitate indiferent de educație",
+                    "Că o predispoziție genetică (MAOA-L) se manifestă doar în interacțiune cu stresul sever sau trauma din copilărie",
+                    "Că enzima MAOA sintetizează hemoglobină",
+                    "Că oamenii nu au gena MAOA"
+                ],
+                correct: 1,
+                exp: "Corect! Este cel mai cunoscut exemplu de interacțiune Genotip × Mediu (G×E): într-un mediu echilibrat, purtătorii variantei MAOA-L au un comportament normal."
+            },
+            {
+                q: "4. Ce rol are proteina codificată de gena CREB1 în procesul de memorare?",
+                options: [
+                    "Șterge amintirile vechi din hipocamp",
+                    "Activează în nucleu transcripția genelor (precum BDNF) necesare memoriei de lungă durată",
+                    "Blochează transmiterea impulsului nervos între neuroni",
+                    "Produce mielină în nervii periferici"
+                ],
+                correct: 1,
+                exp: "Foarte bine! CREB1 este factorul de transcripție care transformă o informație temporară într-o amintire stabilă (Potențare pe Termen Lung)."
+            },
+            {
+                q: "5. Prin ce se deosebește o modificare epigenetică de o mutație genetică?",
+                options: [
+                    "Modificarea epigenetică schimbă ordinea nucleotidelor A, T, C, G",
+                    "Modificarea epigenetică pornește sau oprește exprimarea unei gene fără a modifica secvența ADN",
+                    "Mutațiile genetice sunt reversibile după o noapte de somn",
+                    "Nu există nicio diferență între ele"
+                ],
+                correct: 1,
+                exp: "Corect! Prin acetilarea histonelor sau metilarea ADN-ului, celula reglează accesul la gene fără să modifice textul genetic propriu-zis."
+            },
+            {
+                q: "6. În mini-laboratorul BDNF, ce tip de mutație este transformarea Val66 → Met66?",
+                options: [
+                    "Mutație cromozomială de număr (trisomie)",
+                    "Mutație punctiformă de tip substituție (sens greșit), care înlocuiește un singur aminoacid",
+                    "Deleția întregului cromozom 11",
+                    "Duplicația tuturor genelor din nucleu"
+                ],
+                correct: 1,
+                exp: "Corect! O singură bază azotată este înlocuită (C → T în ADN matriță), schimbând codonul ARNm din GUG (Valină) în AUG (Metionină)."
+            },
+            {
+                q: "7. Ce procent din ADN-ul nuclear îl împart gemenii monozigoți (univitelini)?",
+                options: [
+                    "25%",
+                    "50%",
+                    "100%",
+                    "75%"
+                ],
+                correct: 2,
+                exp: "Nota 10! Gemenii monozigoți provin dintr-un singur zigot divizat, având 100% același material genetic."
+            }
+        ];
+
+        let qIndex = 0;
+        let qScore = 0;
+        let qAnswered = false;
+
+        function renderQuizStep() {
+            qAnswered = false;
+            const current = quizQuestions[qIndex];
+            document.getElementById('quiz-step-counter').textContent = `ÎNTREBAREA ${qIndex + 1} DIN ${quizQuestions.length}`;
+            document.getElementById('quiz-q-title').textContent = current.q;
+            document.getElementById('quiz-explanation-box').classList.add('hidden');
+            document.getElementById('quiz-btn-next').classList.add('hidden');
+
+            const choicesContainer = document.getElementById('quiz-choices');
+            choicesContainer.innerHTML = current.options.map((opt, idx) => `
+                <button onclick="checkQuizAnswer(${idx})" id="quiz-opt-${idx}" class="w-full text-left p-3 rounded-xl bg-paper hover:bg-paperTint border border-[#E5E0D8] text-xs sm:text-sm text-slateInk transition flex items-center gap-3">
+                    <span class="w-6 h-6 rounded-md bg-white border border-[#D6D3CD] font-mono text-xs font-bold flex items-center justify-center shrink-0 text-mutedInk">${String.fromCharCode(65 + idx)}</span>
+                    <span>${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function checkQuizAnswer(chosenIdx) {
+            if (qAnswered) return;
+            qAnswered = true;
+
+            const current = quizQuestions[qIndex];
+            const isRight = chosenIdx === current.correct;
+            if (isRight) qScore++;
+
+            document.getElementById('quiz-live-score').textContent = `Punctaj: ${qScore} / ${quizQuestions.length}`;
+
+            current.options.forEach((_, idx) => {
+                const btn = document.getElementById(`quiz-opt-${idx}`);
+                btn.disabled = true;
+                if (idx === current.correct) {
+                    btn.className = 'w-full text-left p-3 rounded-xl bg-botanic/10 border-2 border-botanic text-xs sm:text-sm text-slateInk font-semibold flex items-center gap-3';
+                } else if (idx === chosenIdx && !isRight) {
+                    btn.className = 'w-full text-left p-3 rounded-xl bg-red-50 border border-red-300 text-xs sm:text-sm text-red-900 flex items-center gap-3';
+                }
+            });
+
+            const expBox = document.getElementById('quiz-explanation-box');
+            expBox.classList.remove('hidden');
+            expBox.className = `p-3.5 rounded-xl text-xs leading-relaxed ${isRight ? 'bg-botanic/10 border border-botanic/25 text-slateInk' : 'bg-terracotta/10 border border-terracotta/25 text-slateInk'}`;
+            expBox.innerHTML = `<strong class="block mb-0.5 ${isRight ? 'text-botanic' : 'text-terracotta'}">${isRight ? '✓ Răspuns corect!' : '✗ Răspuns greșit'}</strong>${current.exp}`;
+
+            const nextBtn = document.getElementById('quiz-btn-next');
+            nextBtn.classList.remove('hidden');
+            nextBtn.innerHTML = qIndex < quizQuestions.length - 1
+                ? 'Întrebarea următoare <i class="fa-solid fa-arrow-right ml-1"></i>'
+                : 'Vezi nota finală <i class="fa-solid fa-award ml-1"></i>';
+        }
+
+        function handleNextQuiz() {
+            if (qIndex < quizQuestions.length - 1) {
+                qIndex++;
+                renderQuizStep();
+            } else {
+                const finalGrade = Math.max(4, Math.round((qScore / quizQuestions.length) * 10));
+                document.getElementById('quiz-body').innerHTML = `
+                    <div class="text-center py-5 space-y-3">
+                        <div class="w-12 h-12 rounded-full bg-botanic/10 text-botanic flex items-center justify-center text-xl mx-auto">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-slateInk">Test finalizat!</h3>
+                        <p class="text-sm text-mutedInk">Ai răspuns corect la <strong class="text-slateInk">${qScore} din ${quizQuestions.length}</strong> întrebări.</p>
+                        <div class="inline-block px-4 py-1.5 rounded-lg bg-botanic text-white font-mono text-sm font-bold">
+                            Nota obținută: ${finalGrade} / 10
+                        </div>
+                        <div class="pt-2">
+                            <button onclick="restartQuiz()" class="px-4 py-2 rounded-lg bg-paperTint hover:bg-[#E5E0D8] border border-[#D6D3CD] text-xs font-semibold text-slateInk transition">
+                                <i class="fa-solid fa-rotate-right mr-1"></i> Refă testul
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function restartQuiz() {
+            qIndex = 0;
+            qScore = 0;
+            document.getElementById('quiz-live-score').textContent = `Punctaj: 0 / ${quizQuestions.length}`;
+            document.getElementById('quiz-body').innerHTML = `
+                <h3 id="quiz-q-title" class="font-serif text-lg font-bold text-slateInk leading-snug"></h3>
+                <div id="quiz-choices" class="space-y-2.5"></div>
+                <div id="quiz-explanation-box" class="hidden p-3.5 rounded-xl text-xs leading-relaxed"></div>
+                <div class="pt-2 flex justify-end">
+                    <button id="quiz-btn-next" onclick="handleNextQuiz()" class="hidden px-4 py-2 rounded-lg bg-botanic text-white text-xs font-semibold hover:bg-botanicLight transition"></button>
+                </div>
+            `;
+            renderQuizStep();
+        }
+
+        // Inițializare la încărcarea paginii
+        window.onload = function() {
+            resizeDnaCanvas();
+            drawDnaDiagram();
+            updateWilsonChart();
+            renderGxESection();
+            updateEpigeneticDiagram();
+            renderQuizStep();
+        };
+    </script>
+</body>
+</html>
